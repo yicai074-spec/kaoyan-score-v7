@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d68"><title>研究生招生考试信息服务平台｜模拟版</title>
+<style>
+:root{--navy:#123d68;--blue:#1d5a91;--pale:#edf4fa;--line:#dce5ed;--ink:#26394d;--muted:#738397;--gold:#b07a2b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.demo{background:#fff1d2;color:#78500f;text-align:center;padding:9px 12px;font-size:12px;font-weight:700;border-bottom:1px solid #efd9a9}
+header{background:linear-gradient(115deg,#10365c,#1e5b91);color:white;padding:20px max(16px,calc((100% - 1120px)/2))}
+.headrow{display:flex;align-items:center;gap:13px}.emblem{width:48px;height:48px;border:1px solid #ffffff66;border-radius:9px;display:grid;place-items:center;font-size:22px;background:#ffffff12}.headrow small{font-size:11px;opacity:.8}.headrow h1{font-size:21px;margin:4px 0 0;font-weight:650}.headnote{font-size:12px;opacity:.8;margin:12px 0 0}
+nav{background:white;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #193b5a08}
+.navinner{max-width:1120px;margin:auto;display:flex;gap:4px;padding:0 14px;overflow:auto}
+.navbtn{border-radius:0;background:white;color:#4f6378;padding:15px 17px;white-space:nowrap;border-bottom:3px solid transparent;font-size:13px}
+.navbtn.active{color:var(--blue);border-bottom-color:#2b70a9;font-weight:700}
+main{max-width:1120px;margin:20px auto;padding:0 14px 44px}.crumb{font-size:11px;color:#8a99a8;margin:0 0 13px}
+.page{display:none}.page.active{display:block}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:15px;overflow:hidden;box-shadow:0 3px 12px #173b6107}
+.cardhead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cardhead h2{font-size:16px;color:#2d4967;margin:0}.tag{font-size:10px;background:#fff4df;color:#96651d;border:1px solid #f0dfbd;padding:4px 7px;border-radius:3px}
+.body{padding:18px}.notice{font-size:12px;line-height:1.85;background:#f3f8fc;border:1px solid #dce9f4;border-left:3px solid #4d85b7;color:#586e83;padding:11px 13px;border-radius:4px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 16px}.field label{font-size:12px;display:block;margin-bottom:6px;color:#4d6177;font-weight:650}.field input,.field select,.field textarea{width:100%;height:40px;border:1px solid #ced9e3;border-radius:4px;padding:0 10px;font-size:13px;background:white;color:#2c4055}.field textarea{height:90px;padding:9px;resize:vertical}
+button{border:0;border-radius:4px;padding:10px 16px;font-size:13px;cursor:pointer;font-weight:600}.primary{background:#1c578d;color:white}.subtle{background:#edf2f7;color:#536a80}.danger{background:#fff0f0;color:#a34141}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.smallhint{font-size:10px;color:#91a0ae;margin-top:5px}
+.result{display:none;margin-top:16px}.result.show{display:block}.rhead{background:#f4f8fc;border:1px solid var(--line);padding:13px 15px;display:flex;justify-content:space-between;align-items:center}.rbody{border:1px solid var(--line);border-top:0;padding:15px}
+.status{font-size:11px;padding:4px 8px;border-radius:3px;background:#edf1f5;color:#607286}.ok{background:#e6f4ed;color:#19704e}.wait{background:#fff3dd;color:#94600f}.bad{background:#fceeee;color:#a43e3e}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:14px;border-bottom:1px dashed #dce4eb;font-size:11px;color:#8190a0}.meta b{display:block;color:#354d65;font-size:12px;margin-top:5px}
+.scoregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.score{border:1px solid #e3eaf0;border-radius:5px;background:#fbfcfd;text-align:center;padding:11px 4px}.score small{font-size:10px;color:#77889a}.score b{display:block;font-size:20px;color:#28547d;margin-top:6px}.total{margin-top:10px;background:#eff5fb;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.total b{font-size:25px;color:#1a568c}
+.sideitem{padding:15px 16px;border-bottom:1px solid var(--line)}.sideitem:last-child{border:0}.sideitem h3{font-size:13px;margin:0 0 9px;color:#38536f}.sideitem p,.sideitem li{font-size:11px;color:#77889a;line-height:1.9;margin:0}.sideitem ul{padding-left:17px;margin:0}
+.linklist{list-style:none;padding:0;margin:0}.linklist li{border-bottom:1px dashed #e4eaf0;padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-size:12px}.linklist li:last-child{border:0}.linklist span{color:#8998a7;font-size:10px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:7px;padding:17px}.tile strong{font-size:14px;color:#315678}.tile p{font-size:11px;color:#7b8b9b;line-height:1.8;margin:8px 0 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;min-width:580px;font-size:11px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #e7edf2;white-space:nowrap}th{background:#f5f8fb;color:#64788d}td{color:#465b70}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{height:36px;border:1px solid var(--line);border-radius:4px;padding:0 9px;flex:1;min-width:140px}
+footer{text-align:center;color:#9aa7b4;font-size:10px;line-height:1.9;padding:10px 12px 28px}
+dialog{border:0;border-radius:8px;width:min(450px,calc(100% - 28px));padding:0;box-shadow:0 15px 50px #102a4650}dialog::backdrop{background:#11263d88}.modalhead{padding:14px 17px;background:#f4f7fa;border-bottom:1px solid var(--line);font-weight:700}.modalbody{padding:16px}.modalbody label{display:block;font-size:11px;color:#53687e;margin:9px 0 5px}.modalbody input,.modalbody select{width:100%;height:36px;border:1px solid var(--line);border-radius:4px;padding:0 8px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 16px}
+.stamp{position:fixed;right:9px;bottom:7px;color:#aab5c0;font-size:10px;pointer-events:none}
+@media(max-width:760px){header{padding:17px}.headrow h1{font-size:18px}.columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scoregrid{grid-template-columns:repeat(2,1fr)}.meta{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.body{padding:14px}.navbtn{padding:13px 14px}.cardhead{padding:13px 14px}}
+@media print{.demo,nav,.side,.actions,.toolbar,footer,.stamp{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0;padding:0}.page{display:none!important}#queryPage{display:block!important}#result.show{display:block!important}}
+</style></head>
+<body>
+<div class="demo">模拟演示平台 · 非官方系统 · 虚构考生及成绩数据 · 禁止填写真实个人信息</div>
+<header><div class="headrow"><div class="emblem">研</div><div><small>研究生招生考试信息服务 · V7 DEMO PORTAL</small><h1>硕士研究生招生考试信息平台</h1></div></div><p class="headnote">考生服务 · 信息公告 · 院校信息 · 查询帮助（独立模拟原型）</p></header>
+<nav><div class="navinner">
+<button class="navbtn active" data-page="home">首页</button><button class="navbtn" data-page="queryPage">成绩查询</button><button class="navbtn" data-page="noticePage">信息公告</button><button class="navbtn" data-page="schoolPage">院校信息</button><button class="navbtn" data-page="helpPage">查询帮助</button><button class="navbtn" data-page="managePage">综合管理</button>
+</div></nav>
+<main><div class="crumb" id="crumb">首页 / 平台概览（模拟）</div>
+<section class="page active" id="home">
+<div class="columns"><div>
+<div class="card"><div class="cardhead"><h2>平台服务概览</h2><span class="tag">演示环境</span></div><div class="body"><div class="notice">本网站为考研成绩查询流程的交互演示原型，非教育考试机构官方网站。所有考生、招生单位、公告与成绩均为虚构内容，仅供界面测试和学习使用。</div><div class="tiles">
+<div class="tile"><strong>初试成绩查询</strong><p>通过演示账号体验成绩查询、状态反馈与科目成绩展示。</p><button class="primary" onclick="go('queryPage')">进入查询</button></div>
+<div class="tile"><strong>考试信息公告</strong><p>浏览模拟公布安排、查询须知与系统维护提示。</p><button class="subtle" onclick="go('noticePage')">查看公告</button></div>
+<div class="tile"><strong>招生单位信息</strong><p>查看虚构院校及其模拟招生信息摘要。</p><button class="subtle" onclick="go('schoolPage')">查看院校</button></div>
+</div></div></div>
+<div class="card"><div class="cardhead"><h2>模拟公告</h2><span class="tag">虚构内容</span></div><div class="body"><ul class="linklist"><li><b>【模拟】2026年度初试成绩查询服务说明</b><span>2026-02-20</span></li><li><b>【模拟】成绩查询页面功能测试公告</b><span>2026-02-18</span></li><li><b>【模拟】考生信息填写注意事项</b><span>2026-02-10</span></li></ul></div></div>
+</div><aside class="card side"><div class="sideitem"><h3>快捷入口</h3><p><a href="#" onclick="go('queryPage');return false">进入成绩查询</a><br><a href="#" onclick="go('helpPage');return false">查询帮助与常见问题</a><br><a href="#" onclick="go('managePage');return false">演示数据管理</a></p></div><div class="sideitem"><h3>本地数据统计</h3><p id="homeStats">统计中…</p></div><div class="sideitem"><h3>重要提醒</h3><ul><li>本平台不连接远程数据库</li><li>成绩数据均为虚构</li><li>不具备任何证明效力</li></ul></div></aside></div>
+</section>
+<section class="page" id="queryPage"><div class="columns"><div class="card"><div class="cardhead"><h2>全国硕士研究生招生考试初试成绩查询</h2><span class="tag">模拟查询</span></div><div class="body">
+<div class="notice">请使用本页面提供的演示账号。切勿填写真实身份证号、准考证号、密码或其他个人信息。查询结果仅由本机浏览器中的虚构数据生成。</div>
+<div class="grid">
+<div class="field"><label>考试年度</label><select id="year"><option>2026</option><option>2025</option><option>2024</option></select></div>
+<div class="field"><label>报考省市</label><select id="province"><option value="">请选择省市</option><option>北京市</option><option>上海市</option><option>广东省</option><option>江苏省</option><option>浙江省</option><option>四川省</option><option>湖北省</option><option>陕西省</option></select></div>
+<div class="field"><label>考生姓名（演示）</label><input id="name" placeholder="请输入演示姓名"></div>
+<div class="field"><label>演示准考证号</label><input id="ticket" placeholder="请输入演示准考证号"></div>
+<div class="field"><label>报考单位</label><select id="school"><option value="">请选择报考单位</option><option>示例大学</option><option>华东示范大学</option><option>南方理工学院</option><option>北方师范大学</option><option>海滨科技大学</option></select></div>
+<div class="field"><label>演示校验码</label><input id="code" placeholder="请输入演示校验码"><div class="smallhint">统一演示校验码：TEST20260000000001</div></div>
+</div>
+<div class="actions"><button class="primary" id="queryBtn">查询成绩</button><button class="subtle" id="fillBtn">填入已公布演示账号</button><button class="subtle" id="clearBtn">清空</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</div></div><aside class="card side"><div class="sideitem"><h3>快捷体验</h3><p id="quickAccounts"></p></div><div class="sideitem"><h3>查询须知</h3><p>请确保查询信息与演示记录完全一致。系统仅在“已公布”状态显示成绩。</p></div><div class="sideitem"><h3>结果说明</h3><p>成绩、状态与报考信息均为虚构数据，不能用于任何现实用途。</p></div></aside></div></section>
+<section class="page" id="noticePage"><div class="card"><div class="cardhead"><h2>信息公告</h2><span class="tag">模拟公告栏</span></div><div class="body"><div class="notice">以下公告为网站原型内置的虚构示例，不代表任何真实考试安排或官方通知。</div><ul class="linklist"><li><b>【模拟公告】2026年度初试成绩查询流程演示说明</b><span>2026-02-20</span></li><li><b>【模拟公告】成绩查询页面开放测试通知</b><span>2026-02-18</span></li><li><b>【模拟公告】考生个人信息保护提示</b><span>2026-02-10</span></li><li><b>【模拟公告】系统功能升级与维护说明</b><span>2026-02-06</span></li><li><b>【模拟公告】演示数据更新记录</b><span>2026-01-28</span></li></ul></div></div></section>
+<section class="page" id="schoolPage"><div class="card"><div class="cardhead"><h2>招生单位信息</h2><span class="tag">虚构院校资料</span></div><div class="body"><div class="notice">下列学校名称均为本演示系统设定的虚构名称，不对应真实招生单位。</div><div class="tablewrap"><table><thead><tr><th>招生单位</th><th>模拟地区</th><th>单位代码</th><th>示例专业</th><th>备注</th></tr></thead><tbody><tr><td>示例大学</td><td>北京市</td><td>10001</td><td>计算机科学与技术</td><td>虚构资料</td></tr><tr><td>华东示范大学</td><td>上海市</td><td>10201</td><td>应用统计</td><td>虚构资料</td></tr><tr><td>南方理工学院</td><td>广东省</td><td>10501</td><td>电子信息</td><td>虚构资料</td></tr><tr><td>北方师范大学</td><td>江苏省</td><td>10301</td><td>教育学</td><td>虚构资料</td></tr><tr><td>海滨科技大学</td><td>浙江省</td><td>10401</td><td>软件工程</td><td>虚构资料</td></tr></tbody></table></div>
+<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+<h3 style="font-size:14px;color:#38536f">院校与专业资料（虚构）</h3>
+<div class="tablewrap"><table><thead><tr><th>招生单位</th><th>地区</th><th>示例专业</th><th>数据属性</th></tr></thead><tbody>
+<tr><td>示例大学</td><td>北京市</td><td>计算机科学与技术、软件工程</td><td>虚构演示</td></tr>
+<tr><td>华东示范大学</td><td>上海市</td><td>应用统计、金融学</td><td>虚构演示</td></tr>
+<tr><td>南方理工学院</td><td>广东省</td><td>电子信息、材料工程</td><td>虚构演示</td></tr>
+<tr><td>北方师范大学</td><td>江苏省</td><td>教育学、心理学</td><td>虚构演示</td></tr>
+<tr><td>海滨科技大学</td><td>浙江省</td><td>软件工程、人工智能</td><td>虚构演示</td></tr>
+</tbody></table></div>
+<p class="smallhint">院校与专业资料为固定演示样例；当前版本不代表真实招生目录。</p>
+</div></div></div></section>
+<section class="page" id="helpPage"><div class="card"><div class="cardhead"><h2>查询帮助与常见问题</h2></div><div class="body">
+<div class="sideitem"><h3>1. 如何体验查询？</h3><p>进入“成绩查询”，点击“填入已公布演示账号”，然后点击查询成绩。也可以在右侧快捷体验中选择不同状态的账号。</p></div>
+<div class="sideitem"><h3>2. 为什么显示信息不匹配？</h3><p>请检查年度、省市、姓名、演示准考证号、报考单位和校验码是否与演示记录一致。</p></div>
+<div class="sideitem"><h3>3. 数据保存在哪里？</h3><p>数据保存在当前浏览器的本地存储中，不会上传到服务器。换设备或清理浏览器数据后，记录可能无法保留。</p></div>
+<div class="sideitem"><h3>4. 可以作为真实成绩证明吗？</h3><p>不可以。本网站为非官方模拟原型，所有数据均为虚构，不具备证明效力。</p></div>
+<div class="sideitem"><h3>5. 如何管理演示考生？</h3><p>进入“演示数据管理”，可新增、编辑、删除和搜索本地演示记录，也可导入或导出 JSON 数据。</p></div>
+</div></div></section>
+<section class="page" id="managePage"><div class="card"><div class="cardhead"><h2>演示数据管理中心</h2><span class="tag">本机数据</span></div><div class="body"><div class="notice">仅管理虚构演示数据。当前版本不提供远程服务器或多人共享功能。管理操作只影响当前浏览器。</div>
+<div class="tiles" style="margin-bottom:14px">
+<div class="tile"><strong id="statTotal">0</strong><p>演示考生记录</p></div>
+<div class="tile"><strong id="statPublished">0</strong><p>已公布记录</p></div>
+<div class="tile"><strong id="statSchools">5</strong><p>虚构招生单位</p></div>
+</div>
+<div class="toolbar"><input id="filter" placeholder="搜索姓名、准考证号或院校"><button class="primary" id="add">新增考生</button><button class="subtle" id="export">导出 JSON</button><button class="subtle" id="import">导入 JSON</button><button class="subtle" id="restore">恢复初始数据</button><button class="subtle" id="printAdmin" type="button">打印当前列表</button><input type="file" id="file" accept=".json,application/json" hidden></div><div class="tablewrap"><table><thead><tr><th>姓名</th><th>年度</th><th>省市</th><th>招生单位</th><th>状态</th><th>总分</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></div></div></section>
+</main>
+<footer>研究生招生考试信息平台模拟原型 V7.0 · 非官方平台 · 虚构数据 · 不提供真实成绩查询服务<br>所有页面及数据仅用于界面设计、交互测试与学习演示</footer><div class="stamp">DEMO ONLY · 非官方</div>
+<dialog id="editor"><div class="modalhead" id="editTitle">新增虚构考生</div><div class="modalbody">
+<label>姓名</label><input id="fName"><label>考试年度</label><select id="fYear"><option>2026</option><option>2025</option><option>2024</option></select>
+<label>省市</label><select id="fProvince"><option>北京市</option><option>上海市</option><option>广东省</option><option>江苏省</option><option>浙江省</option><option>四川省</option><option>湖北省</option><option>陕西省</option></select>
+<label>报考单位</label><input id="fSchool"><label>演示准考证号</label><input id="fTicket"><label>演示校验码</label><input id="fCode" value="TEST20260000000001">
+<label>查询状态</label><select id="fStatus"><option>已公布</option><option>查询中</option><option>尚未公布</option><option>暂无成绩</option></select>
+<div class="grid"><div class="field"><label>思想政治理论</label><input id="a" type="number" value="70"></div><div class="field"><label>外国语</label><input id="b" type="number" value="75"></div><div class="field"><label>业务课一</label><input id="c" type="number" value="120"></div><div class="field"><label>业务课二</label><input id="d" type="number" value="115"></div></div>
+</div><div class="modalfoot"><button class="subtle" id="cancel">取消</button><button class="primary" id="save">保存</button></div></dialog>
+<script>
+const KEY='exam_demo_v6';const seed=[
+{id:'x1',name:'张同学',year:'2026',province:'北京市',school:'示例大学',ticket:'100000202600001',code:'TEST20260000000001',status:'已公布',scores:[72,78,126,118]},
+{id:'x2',name:'李同学',year:'2026',province:'上海市',school:'华东示范大学',ticket:'100000202600002',code:'TEST20260000000001',status:'查询中',scores:[0,0,0,0]},
+{id:'x3',name:'王同学',year:'2026',province:'广东省',school:'南方理工学院',ticket:'100000202600003',code:'TEST20260000000001',status:'尚未公布',scores:[0,0,0,0]},
+{id:'x4',name:'陈同学',year:'2026',province:'江苏省',school:'北方师范大学',ticket:'100000202600004',code:'TEST20260000000001',status:'暂无成绩',scores:[0,0,0,0]},
+{id:'x5',name:'周同学',year:'2025',province:'浙江省',school:'海滨科技大学',ticket:'100000202500005',code:'TEST20260000000001',status:'已公布',scores:[68,83,119,121]}];
+let data=read(),editId=null;function read(){try{let a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:structuredClone(seed)}catch(e){return structuredClone(seed)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();stats()}
+function sum(r){return r.scores.reduce((x,y)=>x+Number(y||0),0)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cls(s){return s==='已公布'?'ok':s==='查询中'||s==='尚未公布'?'wait':'bad'}
+const titles={home:'首页 / 平台概览（模拟）',queryPage:'成绩查询 / 初试成绩（模拟）',noticePage:'信息公告 / 模拟公告',schoolPage:'院校信息 / 虚构招生单位',helpPage:'查询帮助 / 常见问题',managePage:'演示数据管理 / 本地数据'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=titles[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function fill(r){['year','province','name','ticket','school','code'].forEach((id,i)=>document.getElementById(id).value=[r.year,r.province,r.name,r.ticket,r.school,r.code][i]);}
+function result(r){let el=document.getElementById('result');el.className='result show';let s=`<div class="rhead"><b>初试成绩查询结果（模拟）</b><span class="status ${cls(r.status)}">${esc(r.status)}</span></div><div class="rbody"><div class="meta"><div>考生姓名<b>${esc(r.name)}</b></div><div>考试年度<b>${esc(r.year)}年</b></div><div>报考省市<b>${esc(r.province)}</b></div><div>报考单位<b>${esc(r.school)}</b></div><div>演示准考证号<b>${esc(r.ticket)}</b></div><div>数据类型<b>虚构演示成绩</b></div></div>`;
+if(r.status==='已公布'){let n=['思想政治理论','外国语','业务课一','业务课二'];s+=`<p style="font-size:12px;color:#62778c;margin:15px 0 9px">初试各科成绩</p><div class="scoregrid">${r.scores.map((v,i)=>`<div class="score"><small>${n[i]}</small><b>${Number(v)}</b></div>`).join('')}</div><div class="total"><span>总分（虚构）</span><b>${sum(r)}</b></div><div class="smallhint">以上成绩为虚构演示数据，不具备任何证明效力。</div><div class="actions"><button class="subtle" onclick="window.print()">打印演示结果</button></div>`}
+else{s+=`<div style="text-align:center;padding:25px 8px;color:#718398;font-size:13px;line-height:2">ℹ️<br><b>${r.status==='查询中'?'当前演示记录处于查询中状态。':r.status==='尚未公布'?'当前演示记录尚未公布成绩。':'当前演示记录暂无可展示成绩。'}</b><br><small>该状态由本地虚构数据设定。</small></div>`}el.innerHTML=s+'</div>';el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.getElementById('queryBtn').onclick=()=>{let ids=['year','province','name','ticket','school','code'],v=ids.map(x=>document.getElementById(x).value.trim());if(v.some((x,i)=>i>0&&!x)){alert('请填写完整信息，或使用演示账号自动填充。');return}let btn=document.getElementById('queryBtn');btn.disabled=true;btn.textContent='正在查询…';setTimeout(()=>{btn.disabled=false;btn.textContent='查询成绩';let r=data.find(x=>[x.year,x.province,x.name,x.ticket,x.school,x.code].every((a,i)=>a===v[i]));if(r)result(r);else{let el=document.getElementById('result');el.className='result show';el.innerHTML='<div class="rhead"><b>未找到匹配记录（模拟）</b><span class="status bad">信息不匹配</span></div><div class="rbody" style="text-align:center;padding:25px;color:#718398;font-size:12px;line-height:2">请核对年度、省市、姓名、演示准考证号、报考单位和校验码。</div>'}},550)};
+document.getElementById('fillBtn').onclick=()=>{let r=data.find(x=>x.status==='已公布');if(r)fill(r)};document.getElementById('clearBtn').onclick=()=>{['province','name','ticket','school','code'].forEach(x=>document.getElementById(x).value='');document.getElementById('year').value='2026';document.getElementById('result').className='result'};
+function stats(){let c=data.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});let t=`记录总数：${data.length} 条<br>已公布：${c['已公布']||0} 条<br>查询中：${c['查询中']||0} 条<br>尚未公布：${c['尚未公布']||0} 条`;document.getElementById('homeStats').innerHTML=t;let a=document.getElementById('statTotal'),b=document.getElementById('statPublished');if(a)a.textContent=data.length;if(b)b.textContent=c['已公布']||0}
+function render(){let q=(document.getElementById('filter')?.value||'').toLowerCase();let arr=data.filter(r=>(r.name+r.ticket+r.school).toLowerCase().includes(q));document.getElementById('rows').innerHTML=arr.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.year}</td><td>${esc(r.province)}</td><td>${esc(r.school)}</td><td><span class="status ${cls(r.status)}">${r.status}</span></td><td>${r.status==='已公布'?sum(r):'—'}</td><td><button class="subtle" onclick="edit('${r.id}')">编辑</button> <button class="danger" onclick="del('${r.id}')">删除</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center">暂无匹配记录</td></tr>';document.getElementById('quickAccounts').innerHTML=data.slice(0,4).map(r=>`<button class="subtle" style="margin:3px;padding:6px 8px" onclick="quick('${r.id}')">${r.name} · ${r.status}</button>`).join('')}
+window.quick=id=>{let r=data.find(x=>x.id===id);if(r){go('queryPage');fill(r);document.getElementById('queryBtn').click()}};
+function openEditor(r){editId=r?.id||null;document.getElementById('editTitle').textContent=r?'编辑虚构考生':'新增虚构考生';let vals={fName:r?.name||'',fYear:r?.year||'2026',fProvince:r?.province||'北京市',fSchool:r?.school||'',fTicket:r?.ticket||'',fCode:r?.code||'TEST20260000000001',fStatus:r?.status||'已公布',a:r?.scores?.[0]??70,b:r?.scores?.[1]??75,c:r?.scores?.[2]??120,d:r?.scores?.[3]??115};Object.entries(vals).forEach(([k,v])=>document.getElementById(k).value=v);document.getElementById('editor').showModal()}
+window.edit=id=>openEditor(data.find(x=>x.id===id));window.del=id=>{if(confirm('确认删除这条虚构演示记录？')){data=data.filter(x=>x.id!==id);persist()}}
+document.getElementById('add').onclick=()=>openEditor();document.getElementById('cancel').onclick=()=>document.getElementById('editor').close();
+document.getElementById('save').onclick=()=>{let get=id=>document.getElementById(id).value.trim();if(!get('fName')||!get('fSchool')||!get('fTicket')){alert('请填写姓名、报考单位和演示准考证号');return}let r={id:editId||'u'+Date.now(),name:get('fName'),year:get('fYear'),province:get('fProvince'),school:get('fSchool'),ticket:get('fTicket'),code:get('fCode'),status:get('fStatus'),scores:['a','b','c','d'].map(x=>Math.max(0,Math.min(150,Number(get(x))||0)))};let i=data.findIndex(x=>x.id===editId);if(i<0)data.push(r);else data[i]=r;persist();document.getElementById('editor').close()};
+document.getElementById('filter').oninput=render;document.getElementById('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='考研模拟数据V7.json';a.click();URL.revokeObjectURL(u)};
+document.getElementById('import').onclick=()=>document.getElementById('file').click();document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!Array.isArray(x)||!x.every(r=>r.name&&r.ticket&&Array.isArray(r.scores)))throw 0;data=x;persist();alert('导入成功')}catch(_){alert('JSON格式不正确，请使用本系统导出的文件')}};rd.readAsText(f);e.target.value=''};
+document.getElementById('restore').onclick=()=>{if(confirm('恢复初始虚构数据？当前修改将被覆盖。')){data=structuredClone(seed);persist()}};document.getElementById('printAdmin').onclick=()=>window.print();
+render();stats();
+</script></body></html>
